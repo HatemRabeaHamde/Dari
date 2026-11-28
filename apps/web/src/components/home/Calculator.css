@@ -1,0 +1,20 @@
+.estimate-area {
+  appearance: textfield;
+}
+
+.estimate-area::-webkit-inner-spin-button,
+.estimate-area::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .estimate-result {
+    animation: estimate-result-enter 230ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes estimate-result-enter {
+  from { opacity: .78; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}

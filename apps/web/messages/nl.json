@@ -1,0 +1,9 @@
+{
+  "Home": {
+    "tagline": "Jouw huis in Marokko, zonder zorgen.",
+    "sub": "Eén team in Marokko, waar je ook woont.",
+    "cta": "Neem contact op",
+    "whatsapp": "App ons op WhatsApp"
+  },
+  "Properties": { "loading": "Woningen laden…", "minPrice": "Minimumprijs", "maxPrice": "Maximumprijs" }
+}

@@ -1,0 +1,30 @@
+.dari-hero-incoming {
+  animation: dari-hero-reveal 650ms ease-in-out both;
+}
+
+.dari-hero-caption {
+  animation: dari-hero-caption-in 320ms ease-out both;
+}
+
+.dari-hero-progress {
+  animation: dari-hero-fill 5500ms linear both;
+}
+
+@keyframes dari-hero-reveal {
+  from { opacity: 0; transform: scale(1.012); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dari-hero-caption-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dari-hero-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dari-hero-incoming, .dari-hero-caption, .dari-hero-progress { animation: none; }
+}

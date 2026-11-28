@@ -1,0 +1,44 @@
+.hero-budget-thumb {
+  appearance: none;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.hero-budget-thumb:focus-visible {
+  outline: none;
+  z-index: 1;
+}
+
+.hero-budget-thumb::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-ivory-50);
+  border-radius: 50%;
+  background: var(--color-navy-800);
+  box-shadow: 0 0 0 1px var(--color-gold-700);
+  cursor: grab;
+}
+
+.hero-budget-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-ivory-50);
+  border-radius: 50%;
+  background: var(--color-navy-800);
+  box-shadow: 0 0 0 1px var(--color-gold-700);
+  cursor: grab;
+}
+
+.hero-budget-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-gold-700);
+  outline-offset: 3px;
+}
+
+.hero-budget-thumb:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-gold-700);
+  outline-offset: 3px;
+}

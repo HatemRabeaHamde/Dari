@@ -1,0 +1,17 @@
+# Local dev services only. Run the apps with `pnpm dev`.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: dari, POSTGRES_PASSWORD: dari, POSTGRES_DB: dari }
+    ports: ["5432:5432"]
+    volumes: [pg_dev:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  # Catches every email the API sends in development (sign-in codes, team notifications).
+  # Inbox: http://localhost:8025. In apps/api/.env: SMTP_HOST=localhost SMTP_PORT=1025 SMTP_USER=dev@dari.test SMTP_PASSWORD=dev
+  mailpit:
+    image: axllent/mailpit:v1.27
+    environment: { MP_SMTP_AUTH_ACCEPT_ANY: 1, MP_SMTP_AUTH_ALLOW_INSECURE: 1 }
+    ports: ["1025:1025", "8025:8025"]
+volumes: { pg_dev: {} }

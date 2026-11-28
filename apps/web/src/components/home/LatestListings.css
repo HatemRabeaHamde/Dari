@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .latest-listings-results {
+    animation: latest-listing-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes latest-listing-enter {
+  from { opacity: .84; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}

@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+!.env.example
+.turbo
+*.log
+.DS_Store
+apps/api/src/generated
+apps/api/var/
+deploy/smtp.env
+apps/web/public/maplibre/
+*.tsbuildinfo
+# Not part of the app (left out on request)
+apps/dari-next/
+config.bat

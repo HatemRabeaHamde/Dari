@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="112" height="43" viewBox="0 0 112 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mark &#194;&#183; Halo">
+<path id="Halo top" d="M71.22 13.06L70.88 12.11L70.48 11.19L70.02 10.29L69.51 9.43L68.94 8.6L68.33 7.8L67.66 7.05L66.95 6.34L66.2 5.67L65.4 5.06L64.57 4.49L63.71 3.98L62.81 3.52L61.89 3.12L60.94 2.78L59.98 2.5L59 2.28L58.01 2.13L57 2.03L56 2L55 2.03L53.99 2.13L53 2.28L52.02 2.5L51.06 2.78L50.11 3.12L49.19 3.52L48.29 3.98L47.43 4.49L46.6 5.06L45.8 5.67L45.05 6.34L44.34 7.05L43.67 7.8L43.06 8.6L42.49 9.43L41.98 10.29L41.52 11.19L41.12 12.11L40.78 13.06" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9325"/>
+<path id="Halo bottom" d="M42.43 26.48L42.88 27.15L43.36 27.81L43.87 28.43L44.41 29.03L44.99 29.61L45.59 30.15L46.22 30.66L46.87 31.14L47.54 31.58L48.24 31.99L48.96 32.37L49.7 32.71L50.45 33.01L51.22 33.27L51.99 33.49L52.78 33.67L53.58 33.82L54.38 33.92L55.19 33.98L56 34L56.81 33.98L57.62 33.92L58.42 33.82L59.22 33.67L60.01 33.49L60.78 33.27L61.55 33.01L62.3 32.71L63.04 32.37L63.76 31.99L64.46 31.58L65.13 31.14L65.78 30.66L66.41 30.15L67.01 29.61L67.59 29.03L68.13 28.43L68.64 27.81L69.12 27.15L69.57 26.48" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9325"/>
+<path id="Sparkle" d="M56 27C56.4 32.8 56.4 33.6 58 34C56.4 34.4 56.4 35.2 56 41C55.6 35.2 55.6 34.4 54 34C55.6 33.6 55.6 32.8 56 27Z" fill="#CC9325"/>
+<path id="Diamond" d="M56 11.5L62.5 18M56 11.5L49.5 18M56 11.5V8.5M62.5 18L56 24.5M62.5 18H65.5M56 24.5L49.5 18M56 24.5V27.5M49.5 18H46.5M56 15L59 18L56 21L53 18L56 15Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9325"/>
+<rect id="Line left" y="17.4" width="34" height="1.2" fill="url(#paint0_linear_0_119)"/>
+<rect id="Line right" x="78" y="17.4" width="34" height="1.2" fill="url(#paint1_linear_0_119)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_119" x1="0" y1="18" x2="34" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CC9325" stop-opacity="0"/>
+<stop offset="1" stop-color="#CC9325"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_119" x1="112" y1="18" x2="78" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CC9325" stop-opacity="0"/>
+<stop offset="1" stop-color="#CC9325"/>
+</linearGradient>
+</defs>
+</svg>

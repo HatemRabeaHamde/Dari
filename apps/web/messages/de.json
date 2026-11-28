@@ -1,0 +1,9 @@
+{
+  "Home": {
+    "tagline": "Ihr Zuhause in Marokko, ohne Sorgen.",
+    "sub": "Ein Team in Marokko, wo auch immer Sie leben.",
+    "cta": "Kontakt aufnehmen",
+    "whatsapp": "Schreiben Sie uns auf WhatsApp"
+  },
+  "Properties": { "loading": "Immobilien werden geladen…", "minPrice": "Mindestpreis", "maxPrice": "Höchstpreis" }
+}

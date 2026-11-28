@@ -1,0 +1,16 @@
+# Build the application from a source checkout when a GitHub registry is unavailable.
+services:
+  web:
+    image: dari-web:${TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        PHOTOS_HOST: ${PHOTOS_HOST:-${DOMAIN}}
+  api:
+    image: dari-api:${TAG:-local}
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+  migrate:
+    image: dari-api:${TAG:-local}

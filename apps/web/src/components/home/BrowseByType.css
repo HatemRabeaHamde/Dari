@@ -1,0 +1,44 @@
+.browse-type-arrow {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.browse-type-tile:focus-visible .browse-type-arrow {
+  background: var(--color-gold-300);
+  border-color: var(--color-gold-300);
+  color: var(--color-navy-800);
+}
+
+@media (hover: hover) {
+  .browse-type-tile:hover .browse-type-arrow {
+    background: var(--color-gold-300);
+    border-color: var(--color-gold-300);
+    color: var(--color-navy-800);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .browse-type-photo, .browse-type-copy {
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .browse-type-shade { transition: opacity 300ms ease; }
+
+  @media (hover: hover) {
+    .browse-type-tile:hover .browse-type-photo { transform: scale(1.045); }
+    .browse-type-tile:hover .browse-type-copy { transform: translateY(-4px); }
+    .browse-type-tile:hover .browse-type-shade { opacity: .86; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .browse-type-tile {
+      animation: browse-type-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+@keyframes browse-type-enter {
+  from { opacity: .68; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}

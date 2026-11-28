@@ -1,0 +1,31 @@
+@media (prefers-reduced-motion: no-preference) {
+  .auth-dialog[open] {
+    animation: auth-dialog-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .auth-dialog[open]::backdrop {
+    animation: auth-backdrop-enter 220ms ease-out both;
+  }
+
+  .auth-dialog[open][data-closing] {
+    animation: auth-dialog-exit 150ms ease-in both;
+  }
+
+  .auth-dialog[open][data-closing]::backdrop {
+    animation: auth-backdrop-enter 150ms ease-in reverse both;
+  }
+}
+
+@keyframes auth-dialog-enter {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes auth-dialog-exit {
+  to { opacity: 0; transform: translateY(6px) scale(.99); }
+}
+
+@keyframes auth-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

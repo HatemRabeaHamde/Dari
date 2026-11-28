@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* Dari design tokens — from Figma "Design System · v1" */
+@theme {
+  --color-navy-900: #05172e;
+  --color-navy-800: #062244;
+  --color-navy-700: #0b1b33;
+  --color-stone-600: #6b6458;
+  --color-ivory-50: #faf7f1;
+  --color-ivory-100: #f4efe6;
+  --color-sand-300: #dbd4c7;
+  --color-gold-300: #edcc8c;
+  --color-gold-500: #cc9325;
+  --color-gold-700: #9e7019;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --radius-card-sm: 16px;
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+
+  --container-page: 1166px;
+}
+
+body {
+  background: var(--color-ivory-50);
+  color: var(--color-navy-700);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.02em; }
+
+.font-display { font-weight: 600; font-variation-settings: "SOFT" 0, "WONK" 1; }
+
+@theme {
+  --color-ivory-200: #eee5d6;
+  --color-navy-mute: #d9d9e0;
+  --color-navy-line: #4c6078;
+  /* WhatsApp brand green, white text and glyph on it. */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5a;
+}
+
+@layer components {
+  /* Segmented switch (Ready | Off-plan, Grid | Map): the current item is a white pill. */
+  .seg { @apply flex h-[46px] items-center gap-1 rounded-full bg-ivory-100 p-1; }
+  .seg-item { @apply flex h-full min-w-[94px] items-center justify-center whitespace-nowrap rounded-full px-5 text-sm font-medium text-stone-600 transition-colors hover:text-navy-800; }
+  .seg-item[aria-current="page"] { @apply bg-white font-semibold text-navy-800 shadow-[0_2px_6px_rgba(0,0,0,0.08)]; }
+  /* Native <select> with our chevron: keeps the phone's own picker and keyboard support. */
+  .select-chevron { @apply cursor-pointer appearance-none bg-no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23062244' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 12px 8px; background-position: right 0 center; padding-inline-end: 22px; }
+  [dir="rtl"] .select-chevron { background-position: left 0 center; }
+  .marketing h1, .marketing h2, .marketing h3 { font-family: var(--font-display); }
+  .marketing .container-dari { @apply mx-auto w-full max-w-[1214px] px-4 sm:px-6; }
+  .marketing .eyebrow, .marketing .eyebrow-dark, .marketing .label { @apply text-xs font-semibold uppercase tracking-widest; }
+  .marketing .eyebrow { @apply text-gold-700; }
+  .marketing .eyebrow-dark { @apply text-gold-300; }
+  .marketing .label { @apply text-navy-800; }
+  .marketing .btn { @apply inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-5 text-center font-semibold; }
+  .marketing .btn-xl { @apply min-h-14; }
+  .marketing .btn-primary { @apply bg-navy-800 text-white; }
+  .marketing .btn-light { @apply bg-white text-navy-800; }
+  .marketing .btn-wa { @apply bg-whatsapp text-white transition-colors hover:bg-whatsapp-hover; }
+  .marketing .field, .marketing .textarea { @apply w-full rounded-[14px] border border-sand-300 bg-ivory-50 px-4 py-3 text-navy-800; }
+  .marketing .textarea { @apply min-h-28; }
+  .marketing .zellige { background: url("/icons/zellige.svg") center / cover; }
+}
+
+/* ── Motion: smooth, calm, and off for people who ask for less ─────────────── */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-exit: 150ms;
+  --duration-enter: 260ms;
+  --duration-move: 420ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Sections ease in as they scroll into view (CSS scroll-driven animations; ignored where unsupported). */
+  @supports (animation-timeline: view()) {
+    main > section:not(:first-child),
+    .marketing > section:not(:first-child) {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes section-reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Crossfade the route content over a stable page background. */
+::view-transition-old(root),
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(root),
+::view-transition-new(site-header) { animation: none; }
+
+::view-transition-old(.page-fade),
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation: var(--duration-exit) ease-out both vt-fade reverse;
+}
+::view-transition-new(.page-fade),
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation: var(--duration-enter) var(--ease-out) both vt-arrive;
+}
+::view-transition-new(.nav-forward) { --page-offset: 14px 0; }
+::view-transition-new(.nav-back) { --page-offset: -14px 0; }
+/* A listing photo grows from its card into the page hero. */
+::view-transition-group(.morph) { animation-duration: var(--duration-move); animation-timing-function: var(--ease-out); }
+::view-transition-image-pair(.morph) { animation-name: vt-blur; }
+/* The header is the fixed point the eye holds on to: it never animates. */
+::view-transition-group(site-header) { animation: none; z-index: 50; }
+[dir="rtl"]::view-transition-new(.nav-forward) { --page-offset: -14px 0; }
+[dir="rtl"]::view-transition-new(.nav-back) { --page-offset: 14px 0; }
+
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-arrive {
+  from { opacity: 0; translate: var(--page-offset, 0 8px); }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes vt-blur { 30% { filter: blur(3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Skeletons shown while a page loads */
+.skeleton { background: linear-gradient(90deg, var(--color-ivory-100) 0%, #fffaf1 50%, var(--color-ivory-100) 100%); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .skeleton { animation: skeleton-shine 1.4s ease-in-out infinite; } }
+@keyframes skeleton-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.property-loading-track {
+  transform-origin: left;
+}
+
+[dir="rtl"] .property-loading-track { transform-origin: right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .property-loading-track { animation: property-loading 1.25s var(--ease-out) infinite alternate; }
+}
+
+@keyframes property-loading {
+  from { scale: .22 1; opacity: .6; }
+  to { scale: .92 1; opacity: 1; }
+}
+
+@layer base {
+  button:enabled,
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Price pins on the properties map (Figma 1.4b) */
+.dari-pin {
+  cursor: pointer;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--color-navy-800);
+  color: #fff;
+  font: 600 13px/1 var(--font-sans);
+  padding: 8px 14px;
+  box-shadow: 0 3px 9px rgba(8, 26, 43, 0.14);
+  transition: transform 150ms var(--ease-out), background-color 150ms;
+}
+.dari-pin:hover { transform: translateY(-2px); }
+.dari-pin[data-active="true"] { background: var(--color-gold-500); color: var(--color-navy-700); z-index: 2; transform: scale(1.08); }
+.maplibregl-ctrl-group { border-radius: 16px !important; box-shadow: 0 3px 9px rgba(8, 26, 43, 0.14) !important; overflow: hidden; }
+
+/* Centre of the "approximate area" on the property page map (Figma 1.5) */
+.dari-area-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--color-navy-800); box-shadow: 0 3px 9px rgba(8, 26, 43, 0.2); }

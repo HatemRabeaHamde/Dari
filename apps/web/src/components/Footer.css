@@ -1,0 +1,79 @@
+.site-footer {
+  --footer-surface: var(--color-navy-800);
+  --footer-ink: white;
+  --footer-muted: rgb(255 255 255 / .74);
+  --footer-heading: var(--color-gold-300);
+  --footer-divider: rgb(255 255 255 / .2);
+  --footer-arch: url("/services/arch-navy.svg");
+  --footer-input-surface: rgb(255 255 255 / .1);
+  --footer-error: #fecaca;
+  background-color: var(--footer-surface);
+  color: var(--footer-ink);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/icons/zellige.svg") center / cover;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.site-footer-arch {
+  background-color: var(--footer-adjacent-surface, var(--color-ivory-50));
+  height: min(66px, calc(82vw * 66 / 320));
+}
+
+.site-footer-arch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(320px, 82vw);
+  aspect-ratio: 320 / 79;
+  transform: translateX(-50%);
+  background: var(--footer-arch) center / contain no-repeat;
+}
+
+.site-footer-muted { color: var(--footer-muted); }
+.site-footer-heading, .site-footer-notify-success { color: var(--footer-heading); }
+.site-footer-divider { border-color: var(--footer-divider); }
+.site-footer-light-logo { display: none; }
+.site-footer-notify-error { color: var(--footer-error); }
+
+.site-footer-notify-input {
+  background-color: var(--footer-input-surface);
+  border-color: var(--footer-divider);
+  color: var(--footer-ink);
+}
+.site-footer-notify-input::placeholder { color: var(--footer-muted); }
+.site-footer-notify-button {
+  color: var(--footer-surface);
+  background-color: var(--footer-ink);
+}
+
+main[data-footer-tone="navy"] ~ .site-footer {
+  --footer-adjacent-surface: var(--color-navy-800);
+  --footer-surface: var(--color-ivory-50);
+  --footer-ink: var(--color-navy-800);
+  --footer-muted: var(--color-stone-600);
+  --footer-heading: var(--color-gold-700);
+  --footer-divider: var(--color-sand-300);
+  --footer-arch: url("/services/arch-edge.svg");
+  --footer-input-surface: white;
+  --footer-error: var(--color-red-700);
+}
+
+main[data-footer-tone="navy"] ~ .site-footer::before,
+main[data-footer-tone="navy"] ~ .site-footer .site-footer-dark-logo { display: none; }
+main[data-footer-tone="navy"] ~ .site-footer .site-footer-light-logo { display: block; }
+main[data-footer-tone="navy"] ~ .site-footer .site-footer-notify-button { color: white; }
+
+main[data-footer-tone="white"] ~ .site-footer {
+  --footer-adjacent-surface: white;
+}
+
+main[data-footer-tone="ivory"] ~ .site-footer {
+  --footer-adjacent-surface: var(--color-ivory-200);
+}

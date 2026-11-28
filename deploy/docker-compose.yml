@@ -1,0 +1,78 @@
+# Production stack for Hostinger KVM 2 (8 GB). Run from /opt/dari with a .env file next to this one.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: [DOMAIN]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web, api]
+    mem_limit: 128m
+
+  web:
+    image: ghcr.io/${GHCR_OWNER}/dari-web:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4000/api
+      # Same value as the API's: the site's own calls are not rate limited as one visitor.
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?set INTERNAL_API_KEY in /opt/dari/.env}
+      CAL_BOOKING_URL: ${CAL_BOOKING_URL:-}
+    mem_limit: 700m
+
+  # Applies pending Prisma migrations, then exits. The API starts only after it succeeds.
+  migrate:
+    image: ghcr.io/${GHCR_OWNER}/dari-api:${TAG:-latest}
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: postgresql://dari:${POSTGRES_PASSWORD}@postgres:5432/${APP_DATABASE:-dari}
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    env_file:
+      - path: ./smtp.env
+        required: false
+        format: raw
+    image: ghcr.io/${GHCR_OWNER}/dari-api:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://dari:${POSTGRES_PASSWORD}@postgres:5432/${APP_DATABASE:-dari}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?set INTERNAL_API_KEY in /opt/dari/.env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in /opt/dari/.env}
+      CAL_WEBHOOK_SECRET:
+      # Photos on Cloudflare R2 (all four, or none to keep them on the uploads volume)
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      PHOTOS_PUBLIC_URL: ${PHOTOS_PUBLIC_URL:?set the public photo URL (R2 public domain, or https://<domain>/api/files/photos)}
+      UPLOADS_DIR: /app/var/uploads
+      # Authenticated SMTP takes priority when configured.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-Dari <noreply@dari.test>}
+      TEAM_EMAIL:
+    volumes: [uploads:/app/var/uploads]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    mem_limit: 700m
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dari
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: dari
+    volumes: [pg_data:/var/lib/postgresql/data]
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dari"]
+      interval: 10s
+
+  # No Redis yet: one API instance keeps rate limits in memory. Add it back with the first job queue
+  # (BullMQ) or a second API instance (shared rate-limit storage).
+
+volumes: { caddy_data: {}, pg_data: {}, uploads: {} }

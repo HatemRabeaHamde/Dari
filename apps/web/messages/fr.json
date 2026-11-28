@@ -1,0 +1,97 @@
+{
+  "Home": {
+    "pauseSlides": "Mettre le diaporama en pause",
+    "playSlides": "Relancer le diaporama",
+    "tagline": "Votre maison au Maroc, sans souci.",
+    "sub": "Une équipe au Maroc, où que vous viviez.",
+    "cta": "Contactez-nous",
+    "whatsapp": "Écrivez-nous sur WhatsApp"
+  },
+  "Contact": {
+    "label": "Contact",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil",
+    "title": "Parlons de votre projet.",
+    "intro": "Nous vous répondons en anglais, français, néerlandais, allemand, arabe ou darija.",
+    "callLength": "20 minutes, gratuit",
+    "callMessage": "Bonjour Dari, je souhaite réserver un appel vidéo de 20 minutes.",
+    "locations": "Où nous trouver",
+    "formTitle": "Envoyez-nous un message",
+    "interest": "Je souhaite",
+    "name": "Votre nom",
+    "phone": "Votre WhatsApp",
+    "emailField": "E-mail",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "privacy": "Nous utilisons vos coordonnées uniquement pour vous répondre.",
+    "sentTitle": "Message envoyé.",
+    "sentBody": "Nous vous répondrons par WhatsApp ou par e-mail.",
+    "missingContact": "Ajoutez votre numéro WhatsApp ou votre e-mail pour que nous puissions vous répondre.",
+    "invalid": "Vérifiez votre numéro WhatsApp et votre adresse e-mail.",
+    "whatsapp": {
+      "title": "WhatsApp",
+      "description": "Vous pouvez envoyer des photos et des messages vocaux.",
+      "action": "Ouvrir WhatsApp"
+    },
+    "email": {
+      "title": "E-mail",
+      "description": "Pour les documents et les questions détaillées.",
+      "action": "Nous écrire"
+    },
+    "video": {
+      "title": "Appel vidéo",
+      "description": "Visitez des biens ou parlez de votre projet de construction.",
+      "action": "Demander un appel"
+    },
+    "offices": {
+      "morocco": {
+        "region": "Maroc",
+        "title": "Notre équipe sur place"
+      },
+      "europe": {
+        "region": "Europe",
+        "title": "Votre contact à l’étranger"
+      }
+    },
+    "topics": {
+      "buying": "Acheter",
+      "building": "Construire",
+      "selling": "Vendre",
+      "other": "Autre demande"
+    }
+  },
+  "Nav": {"menu": "Menu", "offplan": "Projets neufs", "partner": "Devenir partenaire"},
+  "Properties": { "loading": "Chargement des biens…", "minPrice": "Prix minimum", "maxPrice": "Prix maximum" },
+  "EmailLogin": {
+    "close": "Fermer",
+    "create": "Créer un compte",
+    "createTitle": "Créez votre compte gratuit",
+    "createIntro": "Un espace privé pour votre compte Dari.",
+    "name": "Votre nom",
+    "checkEmail": "Vérifiez votre boîte e-mail",
+    "verifyCreate": "Vérifier et créer le compte",
+    "resendIn": "Renvoyer le code dans {time}",
+    "welcome": "Bienvenue, {name}.",
+    "ready": "Votre compte Dari est prêt.",
+    "profile": "Accéder à mon profil",
+    "back": "Reprendre la navigation",
+    "invalidName": "Saisissez votre nom (2 à 100 caractères).",
+    "title": "Connectez-vous à Dari",
+    "intro": "Nous vous enverrons un code de connexion à six chiffres.",
+    "email": "Adresse e-mail",
+    "code": "Code à six chiffres",
+    "codeIntro": "Saisissez le code envoyé à {email}.",
+    "send": "M’envoyer un code",
+    "verify": "Se connecter",
+    "working": "Patientez…",
+    "change": "Modifier l’e-mail",
+    "resend": "Envoyer un nouveau code",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "invalidCode": "Ce code est invalide ou expiré. Réessayez ou demandez un nouveau code.",
+    "rateLimited": "Patientez une minute avant de réessayer.",
+    "unavailable": "La connexion par e-mail est temporairement indisponible. Réessayez dans un instant.",
+    "signedIn": "Vous êtes connecté",
+    "browse": "Voir les biens",
+    "signOut": "Se déconnecter"
+  }
+}

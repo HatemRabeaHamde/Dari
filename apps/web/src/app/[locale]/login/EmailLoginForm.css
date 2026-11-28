@@ -1,0 +1,29 @@
+.auth-mode-indicator {
+  inset-block: .25rem;
+  inset-inline-start: .25rem;
+  width: calc(50% - .25rem);
+}
+
+.auth-mode-switch[data-signup="true"] .auth-mode-indicator { translate: 100% 0; }
+[dir="rtl"] .auth-mode-switch[data-signup="true"] .auth-mode-indicator { translate: -100% 0; }
+
+.auth-mode-copy[data-active="false"] { opacity: 0; }
+
+.auth-name-field {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.auth-name-field[data-visible="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-mode-indicator { transition: translate 250ms cubic-bezier(.22, 1, .36, 1); }
+  .auth-mode-copy { transition: opacity 180ms ease; }
+  .auth-name-field {
+    transition: grid-template-rows 250ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+  }
+}

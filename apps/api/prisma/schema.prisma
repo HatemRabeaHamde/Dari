@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  client
+  partner
+  staff
+}
+enum PropertyType {
+  apartment
+  villa
+  riad
+  house
+  land
+}
+enum PropertyStatus {
+  draft
+  online
+  paused
+  sold
+  waiting_visit
+}
+enum LeadStatus {
+  new
+  in_progress
+  done
+}
+
+enum LeadKind {
+  contact
+  sell_request
+  quote_request
+  partner_application
+  alert
+}
+
+model User {
+  id           String   @id @default(cuid())
+  phone        String?  @unique
+  name         String?
+  email        String?  @unique
+  passwordHash String?  // staff only; clients will sign in with a WhatsApp code
+  country   String?
+  city      String?
+  locale    String   @default("en")
+  currency  String   @default("EUR")
+  role      Role     @default(client)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  viewings        Viewing[] @relation("ViewingClient")
+  advisedViewings Viewing[] @relation("ViewingAdvisor")
+  reservations         Reservation[] @relation("ReservationClient")
+  advisedReservations  Reservation[] @relation("ReservationAdvisor")
+}
+
+model City {
+  id         String     @id @default(cuid())
+  slug       String     @unique
+  name       Json       // { en, fr, ... }
+  properties Property[]
+  projects   Project[]
+}
+
+model Property {
+  id          String         @id @default(cuid())
+  ref         String         @unique // DR-2041
+  type        PropertyType
+  status      PropertyStatus @default(draft)
+  title       Json
+  description Json
+  cityId      String
+  city        City           @relation(fields: [cityId], references: [id])
+  district    String?
+  lat         Float?
+  lng         Float?
+  priceEur    Int
+  beds        Int?
+  baths       Int?
+  areaM2      Int?
+  plotM2      Int?
+  features    String[]
+  builtYear   Int?
+  locationNote Json? // { en: '15 min to the Medina · 25 min to the airport', ... }
+  featuredRank Int?
+  heroRank     Int?
+  media       PropertyMedia[]
+  viewings    Viewing[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([cityId, status])
+  @@index([priceEur])
+  @@index([status, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([status, featuredRank, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([status, heroRank, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([status, priceEur, id])
+  @@index([status, type])
+}
+
+model PropertyMedia {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  key        String? // storage key, used to delete the file; null for media added by URL (seed, YouTube…)
+  kind       String   @default("image") // "image" | "video"
+  posterUrl  String? // still shown before a video plays
+  position   Int      @default(0)
+
+  @@index([propertyId, position])
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  kind      LeadKind
+  name      String?
+  phone     String?
+  email     String?
+  message   String?
+  payload   Json?    // form-specific fields, property ref, services, etc.
+  source    String?
+  status    LeadStatus @default(new)
+  staffNote String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([kind, createdAt])
+  @@index([status, createdAt])
+}
+
+// ── Off-plan (new builds) ────────────────────────────────────────────
+
+enum ProjectStatus {
+  draft
+  selling
+  paused
+  sold_out
+}
+
+enum UnitStatus {
+  available
+  reserved
+  sold
+}
+
+model Developer {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  checkedAt DateTime? // when the Dari team last visited and checked them
+  projects  Project[]
+}
+
+model Project {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  name            String
+  status          ProjectStatus @default(draft)
+  cityId          String
+  city            City          @relation(fields: [cityId], references: [id])
+  district        String?
+  developerId     String
+  developer       Developer     @relation(fields: [developerId], references: [id])
+  description     Json // { en, fr, ... }
+  deliveryQuarter String // e.g. "Q4 2027"
+  progressPct     Int           @default(0)
+  depositPct      Int           @default(10)
+  videoUrl        String?
+  coverUrl        String?
+  photos          String[] // gallery in display order (URLs); the first one is the cover
+  nextUpdateAt    DateTime?
+  units           Unit[]
+  paymentSteps    PaymentStep[]
+  progressUpdates ProgressUpdate[]
+  reservations    Reservation[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @default(now()) @updatedAt
+
+  @@index([status, cityId])
+}
+
+model Unit {
+  id        String     @id @default(cuid())
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  code      String // e.g. "B-204"
+  bedrooms  Int
+  sizeM2    Int
+  floor     Int
+  view      String?
+  priceEur  Int
+  status    UnitStatus @default(available)
+  reservations Reservation[]
+
+  @@unique([projectId, code])
+  @@index([projectId, status])
+}
+
+model PaymentStep {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  position  Int
+  label     String // "Reservation", "Foundations", ...
+  pct       Int
+  due       String // "On reservation", "Dec 2026", "Q4 2027"
+
+  @@unique([projectId, position])
+}
+
+model ProgressUpdate {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  pct       Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+// ── Meetings booked through Cal.com ─────────────────────────────────
+
+enum MeetingStatus {
+  scheduled
+  cancelled
+}
+
+model Meeting {
+  id               String        @id @default(cuid())
+  calUid           String        @unique // Cal.com booking uid; changes when a booking is rescheduled
+  status           MeetingStatus @default(scheduled)
+  startsAt         DateTime
+  endsAt           DateTime
+  attendeeName     String
+  attendeeEmail    String?
+  attendeePhone    String?
+  attendeeTimeZone String?
+  topic            String?
+  propertyRef      String? // passed from the property page as Cal.com metadata
+  cancelReason     String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @default(now()) @updatedAt
+
+  @@index([status, startsAt])
+}
+
+model EmailSignInChallenge {
+  id          String   @id
+  email       String   @unique
+  codeDigest  String
+  requestedAt DateTime
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  consumedAt  DateTime?
+
+  @@index([expiresAt])
+}
+
+// ── Viewings (Figma 1.6 / 1.7) ───────────────────────────────────────
+
+enum ViewingStatus {
+  requested
+  confirmed
+  done
+  cancelled
+}
+
+/// A signed-in client asked for a video viewing of a listing. One open request per client and home
+/// (partial unique index "Viewing_open_per_client_property", added in the migration).
+model Viewing {
+  id           String        @id
+  clientId     String
+  client       User          @relation("ViewingClient", fields: [clientId], references: [id], onDelete: Cascade)
+  propertyId   String
+  property     Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  advisorId    String?
+  advisor      User?         @relation("ViewingAdvisor", fields: [advisorId], references: [id], onDelete: SetNull)
+  status       ViewingStatus @default(requested)
+  contactPhone String        // the client's WhatsApp, where the advisor sets the time
+  note         String?
+  scheduledAt  DateTime?
+  cancelReason String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([clientId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([advisorId, status])
+}
+
+// ── Reservations (Figma 2.3 – 2.5) ───────────────────────────────────
+
+enum ReservationStatus {
+  pending_deposit
+  deposit_paid
+  cancelled
+}
+
+/// A signed-in client reserved an off-plan unit. While active (pending_deposit or deposit_paid) the unit is
+/// "reserved"; one active reservation per unit (partial unique index "Reservation_active_per_unit").
+model Reservation {
+  id            String            @id
+  clientId      String
+  client        User              @relation("ReservationClient", fields: [clientId], references: [id], onDelete: Cascade)
+  unitId        String
+  unit          Unit              @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  projectId     String
+  project       Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  advisorId     String?
+  advisor       User?             @relation("ReservationAdvisor", fields: [advisorId], references: [id], onDelete: SetNull)
+  status        ReservationStatus @default(pending_deposit)
+  contactPhone  String
+  priceEur      Int // locked when reserved
+  depositEur    Int
+  depositPaidAt DateTime?
+  cancelledAt   DateTime?
+  cancelReason  String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([clientId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([advisorId, status])
+}
