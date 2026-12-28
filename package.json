@@ -3,12 +3,10 @@
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "dev": "node init && turbo run dev",
-    "build": "node init && turbo run build",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test"
   },
-  "devDependencies": {
-    "turbo": "^2.5.0"
-  }
+  "devDependencies": { "turbo": "^2.5.0" }
 }

@@ -1,6 +1,8 @@
 node_modules
 .next
 dist
+.env
+.env.*
 !.env.example
 .turbo
 *.log
@@ -12,4 +14,3 @@ apps/web/public/maplibre/
 *.tsbuildinfo
 # Not part of the app (left out on request)
 apps/dari-next/
-config.bat
